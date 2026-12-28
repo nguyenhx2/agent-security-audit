@@ -58,17 +58,17 @@ ENGINE = "docker"   # binary that is invoked (docker / podman / a docker alias o
 RUN_OPTS: list[str] = []   # engine-wide run options (SELinux label, userns)
 USER_OPTS: list[str] = []  # non-root identity for the scan containers (POSIX hosts only)
 
-PINS_VERIFIED = "2026-10-30"  # re-verify tags when this date is old; override with --pin
+PINS_VERIFIED = "2026-12-28"  # re-verify tags when this date is old; override with --pin
 # tool -> docker image:tag. Never use :latest (Trivy's March 2026 compromise shipped via tags).
 IMAGES = {  # tag for humans + digest for reproducibility (recorded on first verified pull)
     "gitleaks": "ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f",
-    "semgrep": "semgrep/semgrep:1.182.1@sha256:451b3d875c00dac7ed5db5293e584a07de11449a409c10b3c2d2652f429630b6",
-    "trivy": "aquasec/trivy:0.76.1@sha256:790fd66d1697395d8693d1acaa1ea702406a20f109b6fc7bac8db623eca6c06c",
-    "osv-scanner": "ghcr.io/google/osv-scanner:v2.7.0@sha256:4f3b7e2c64b9d38a5febc5a7e4a3dfef1d1362f726dea7a2ef4762b46469fcd0",
-    "checkov": "bridgecrew/checkov:3.3.30@sha256:4b65e89f1fde292249fc0aa0d0db43302c036dfe39f7370b2d3517571082b894",
-    "hadolint": "hadolint/hadolint:v2.15.1@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d",
-    "zizmor": "ghcr.io/zizmorcore/zizmor:1.31.1@sha256:42d409dbb851d4c5d35a058cf042b828bea1e3f2884378c526eb0974780e18d9",
-    "mobsfscan": "opensecurity/mobsfscan:1.0.1@sha256:2e613d872b8199b092f96676e8525464d8319ef588541e8b5b2a2efff7cd8d39",
+    "semgrep": "semgrep/semgrep:1.190.0@sha256:7addb2e70ff1a67e571b3b5ace219c6148b3cb0ba533008a6e1cf5d6ef164402",
+    "trivy": "aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+    "osv-scanner": "ghcr.io/google/osv-scanner:v2.8.0@sha256:ac5adadd5ad1bedcb2b09b68f7955084237754dbcc2cb77220fdb05d3d71cb7e",
+    "checkov": "bridgecrew/checkov:3.4.15@sha256:acd111fb24e3d81856817aa2fbd113f39f0d40fcc895fb7670e5421731a053bc",
+    "hadolint": "hadolint/hadolint:v2.17.0@sha256:fcfb13bca1f605f3eb57d6afe57feb3451d1d4cbdfee1d3bdeeb3e7275b0f569",
+    "zizmor": "ghcr.io/zizmorcore/zizmor:1.33.1@sha256:ecd3ffe6158de1322e05a044ed43749bee12b1dccb7e1a7859bc6ac4b2a1c516",
+    "mobsfscan": "opensecurity/mobsfscan:1.2.0@sha256:cbad40d0887a18bfc391f8863eb4188382eda5f95f5bdae24a15ad6033592850",
 }
 DEFAULT_TOOLS = ["gitleaks", "semgrep", "trivy", "osv-scanner"]
 EXPECTED = {
